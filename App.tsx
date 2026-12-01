@@ -668,74 +668,73 @@ export const App: React.FC = () => {
               {MODULES_DATA.map((mod, idx) => {
                 const isActive = activeModuleIndex === idx;
                 return (
-                <article
-                  key={mod.number}
-                  ref={(el) => {
-                    moduleRefs.current[idx] = el;
-                  }}
-                  data-module-index={idx}
-                  className="scroll-mt-28"
-                >
-                  <Reveal
-                    delay={idx * 80}
-                    className={`rounded-xl bg-white border transition-all duration-500 overflow-hidden ${
-                      isActive
-                        ? 'border-black/20 shadow-lg shadow-black/[0.04]'
-                        : 'border-black/10'
-                    }`}
+                  <article
+                    key={mod.number}
+                    ref={(el) => {
+                      moduleRefs.current[idx] = el;
+                    }}
+                    data-module-index={idx}
+                    className="scroll-mt-28"
                   >
-                    <div className="relative lg:hidden aspect-[16/9] w-full overflow-hidden border-b border-black/10">
-                      <img
-                        src={photoAssignments.modules[idx]}
-                        alt={mod.title}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-
-                    <div className="p-7 sm:p-11">
-                      <div className="flex items-center justify-between pb-5 mb-7 border-b border-black/[0.07]">
-                        <span className="text-xs uppercase tracking-[0.16em] text-[#5C5C59]">
-                          {mod.subtitle}
-                        </span>
-                        <span className="font-serif italic text-xl text-[#121212]">
-                          {mod.number} / 03
-                        </span>
+                    <Reveal
+                      delay={idx * 80}
+                      className={`rounded-xl bg-white border transition-all duration-500 overflow-hidden ${isActive
+                          ? 'border-black/20 shadow-lg shadow-black/[0.04]'
+                          : 'border-black/10'
+                        }`}
+                    >
+                      <div className="relative lg:hidden aspect-[16/9] w-full overflow-hidden border-b border-black/10">
+                        <img
+                          src={photoAssignments.modules[idx]}
+                          alt={mod.title}
+                          className="h-full w-full object-cover"
+                        />
                       </div>
 
-                      <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[#121212] leading-snug">
-                        {mod.number}. {mod.title}
-                      </h3>
+                      <div className="p-7 sm:p-11">
+                        <div className="flex items-center justify-between pb-5 mb-7 border-b border-black/[0.07]">
+                          <span className="text-xs uppercase tracking-[0.16em] text-[#5C5C59]">
+                            {mod.subtitle}
+                          </span>
+                          <span className="font-serif italic text-xl text-[#121212]">
+                            {mod.number} / 03
+                          </span>
+                        </div>
 
-                      <p className="mt-5 text-[15px] sm:text-base text-[#3A3A38] leading-[1.75]">
-                        {mod.intro}
-                      </p>
+                        <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[#121212] leading-snug">
+                          {mod.number}. {mod.title}
+                        </h3>
 
-                      <div className="mt-8 rounded-lg bg-[#F7F7F4] border border-black/[0.06] p-6 sm:p-8">
-                        <h4 className="text-xs uppercase tracking-[0.14em] font-medium text-[#121212] mb-4">
-                          {mod.listTitle}
-                        </h4>
-                        <ul className="space-y-3.5">
-                          {mod.bullets.map((bullet) => (
-                            <li
-                              key={bullet}
-                              className="flex items-start gap-3 text-sm sm:text-[15px] text-[#3A3A38] leading-relaxed"
-                            >
-                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E5532D]" />
-                              <span>{bullet}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="mt-7 rounded-lg bg-[#EFEFEA] border border-black/10 p-6">
-                        <p className="text-sm sm:text-[15px] text-[#121212] leading-[1.7]">
-                          <strong className="font-semibold">Resultado:</strong>{' '}
-                          {mod.result}
+                        <p className="mt-5 text-[15px] sm:text-base text-[#3A3A38] leading-[1.75]">
+                          {mod.intro}
                         </p>
+
+                        <div className="mt-8 rounded-lg bg-[#F7F7F4] border border-black/[0.06] p-6 sm:p-8">
+                          <h4 className="text-xs uppercase tracking-[0.14em] font-medium text-[#121212] mb-4">
+                            {mod.listTitle}
+                          </h4>
+                          <ul className="space-y-3.5">
+                            {mod.bullets.map((bullet) => (
+                              <li
+                                key={bullet}
+                                className="flex items-start gap-3 text-sm sm:text-[15px] text-[#3A3A38] leading-relaxed"
+                              >
+                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E5532D]" />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="mt-7 rounded-lg bg-[#EFEFEA] border border-black/10 p-6">
+                          <p className="text-sm sm:text-[15px] text-[#121212] leading-[1.7]">
+                            <strong className="font-semibold">Resultado:</strong>{' '}
+                            {mod.result}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </Reveal>
-                </article>
+                    </Reveal>
+                  </article>
                 );
               })}
             </div>
@@ -838,11 +837,10 @@ export const App: React.FC = () => {
                         toggleTool();
                       }
                     }}
-                    className={`group rounded-xl bg-white border p-7 sm:p-8 cursor-pointer select-none transition-all duration-300 focus:outline-none ${
-                      isExpanded
+                    className={`group rounded-xl bg-white border p-7 sm:p-8 cursor-pointer select-none transition-all duration-300 focus:outline-none ${isExpanded
                         ? 'border-[#E5532D]/45 shadow-xl shadow-black/[0.06]'
                         : 'border-black/10 hover:border-black/25 shadow-sm'
-                    }`}
+                      }`}
                   >
                     {/* Fila superior discreta con numeración y valor */}
                     <div className="flex items-center justify-between pb-4 mb-5 border-b border-black/[0.06]">
@@ -863,27 +861,24 @@ export const App: React.FC = () => {
                         {tool.title}
                       </h3>
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                          isExpanded
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isExpanded
                             ? 'bg-[#E5532D] border-[#E5532D] text-white rotate-180'
                             : 'bg-[#F7F7F4] border-black/10 text-[#121212] group-hover:border-[#E5532D]/50 group-hover:text-[#E5532D]'
-                        }`}
+                          }`}
                       >
                         <ChevronDown
-                          className={`h-4 w-4 ${
-                            isExpanded ? '' : 'arrow-invite'
-                          }`}
+                          className={`h-4 w-4 ${isExpanded ? '' : 'arrow-invite'
+                            }`}
                         />
                       </span>
                     </div>
 
                     {/* Contenido desplegable suave al pasar el mouse o hacer click */}
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isExpanded
+                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isExpanded
                           ? 'grid-rows-[1fr] opacity-100'
                           : 'grid-rows-[0fr] opacity-0'
-                      }`}
+                        }`}
                     >
                       <div className="overflow-hidden">
                         <div className="pt-5 mt-5 border-t border-black/[0.06] space-y-4">
@@ -957,11 +952,10 @@ export const App: React.FC = () => {
                       : '0ms',
                   } as React.CSSProperties
                 }
-                className={`hidden lg:block absolute z-10 hover:z-30 question-orbit-anchor ${
-                  questionsBurstOpen
+                className={`hidden lg:block absolute z-10 hover:z-30 question-orbit-anchor ${questionsBurstOpen
                     ? 'question-orbit-visible'
                     : 'question-orbit-hidden'
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -1199,7 +1193,7 @@ export const App: React.FC = () => {
                     Precio regular $77 USD
                   </span>
                   <div className="mt-0.5 flex items-baseline sm:justify-end gap-1">
-                    <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#E5532D]">
+                    <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#5C5C59]">
                       $57
                     </span>
                     <span className="text-sm font-medium text-[#5C5C59]">
@@ -1465,7 +1459,7 @@ export const App: React.FC = () => {
                     onClick={() =>
                       setActiveQuestionModal(
                         (activeQuestionModal - 1 + REAL_QUESTIONS.length) %
-                          REAL_QUESTIONS.length
+                        REAL_QUESTIONS.length
                       )
                     }
                     aria-label="Pregunta anterior"
