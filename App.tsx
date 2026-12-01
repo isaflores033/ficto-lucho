@@ -679,8 +679,8 @@ export const App: React.FC = () => {
                     <Reveal
                       delay={idx * 80}
                       className={`rounded-xl bg-white border transition-all duration-500 overflow-hidden ${isActive
-                          ? 'border-black/20 shadow-lg shadow-black/[0.04]'
-                          : 'border-black/10'
+                        ? 'border-black/20 shadow-lg shadow-black/[0.04]'
+                        : 'border-black/10'
                         }`}
                     >
                       <div className="relative lg:hidden aspect-[16/9] w-full overflow-hidden border-b border-black/10">
@@ -838,8 +838,8 @@ export const App: React.FC = () => {
                       }
                     }}
                     className={`group rounded-xl bg-white border p-7 sm:p-8 cursor-pointer select-none transition-all duration-300 focus:outline-none ${isExpanded
-                        ? 'border-[#E5532D]/45 shadow-xl shadow-black/[0.06]'
-                        : 'border-black/10 hover:border-black/25 shadow-sm'
+                      ? 'border-[#E5532D]/45 shadow-xl shadow-black/[0.06]'
+                      : 'border-black/10 hover:border-black/25 shadow-sm'
                       }`}
                   >
                     {/* Fila superior discreta con numeración y valor */}
@@ -862,8 +862,8 @@ export const App: React.FC = () => {
                       </h3>
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isExpanded
-                            ? 'bg-[#E5532D] border-[#E5532D] text-white rotate-180'
-                            : 'bg-[#F7F7F4] border-black/10 text-[#121212] group-hover:border-[#E5532D]/50 group-hover:text-[#E5532D]'
+                          ? 'bg-[#E5532D] border-[#E5532D] text-white rotate-180'
+                          : 'bg-[#F7F7F4] border-black/10 text-[#121212] group-hover:border-[#E5532D]/50 group-hover:text-[#E5532D]'
                           }`}
                       >
                         <ChevronDown
@@ -876,8 +876,8 @@ export const App: React.FC = () => {
                     {/* Contenido desplegable suave al pasar el mouse o hacer click */}
                     <div
                       className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isExpanded
-                          ? 'grid-rows-[1fr] opacity-100'
-                          : 'grid-rows-[0fr] opacity-0'
+                        ? 'grid-rows-[1fr] opacity-100'
+                        : 'grid-rows-[0fr] opacity-0'
                         }`}
                     >
                       <div className="overflow-hidden">
@@ -953,8 +953,8 @@ export const App: React.FC = () => {
                   } as React.CSSProperties
                 }
                 className={`hidden lg:block absolute z-10 hover:z-30 question-orbit-anchor ${questionsBurstOpen
-                    ? 'question-orbit-visible'
-                    : 'question-orbit-hidden'
+                  ? 'question-orbit-visible'
+                  : 'question-orbit-hidden'
                   }`}
               >
                 <button
@@ -1193,7 +1193,7 @@ export const App: React.FC = () => {
                     Precio regular $77 USD
                   </span>
                   <div className="mt-0.5 flex items-baseline sm:justify-end gap-1">
-                    <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#5C5C59]">
+                    <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#121212]">
                       $57
                     </span>
                     <span className="text-sm font-medium text-[#5C5C59]">
