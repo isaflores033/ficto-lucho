@@ -137,6 +137,11 @@ const DELIVERABLES = [
     value: '$47 USD',
     description:
       'Lista de verificación punto por punto para auditar cualquier local antes de firmar contrato.',
+    points: [
+      'Validación de salidas de humo, gas y aguas residuales',
+      'Revisión de carga eléctrica, accesos y restricciones vecinales',
+      'Cálculo rápido de factibilidad según el valor del arriendo',
+    ],
   },
   {
     num: '02',
@@ -144,6 +149,11 @@ const DELIVERABLES = [
     value: '$67 USD',
     description:
       'Qué pedir, qué entregar y cómo coordinar tiempos sin fricciones.',
+    points: [
+      'Información clave que debes definir antes de contratar diseño',
+      'Entregables técnicos para exigir antes de iniciar obra',
+      'Secuencia para avanzar concepto y permisos sin pagar local vacío',
+    ],
   },
   {
     num: '03',
@@ -151,6 +161,11 @@ const DELIVERABLES = [
     value: '$97 USD',
     description:
       'Hoja de cálculo para proyectar tiempos de adecuación, capital mínimo y relación arriendo/ventas.',
+    points: [
+      'Desglose de inversión inicial, adecuación y costos ocultos',
+      'Estimación de capital mínimo requerido y colchón financiero',
+      'Cronograma realista por etapas hasta el día de apertura',
+    ],
   },
 ];
 
@@ -311,6 +326,7 @@ export const App: React.FC = () => {
   );
   const [questionsBurstOpen, setQuestionsBurstOpen] = useState<boolean>(false);
   const [activeAudienceTab, setActiveAudienceTab] = useState<'yes' | 'no'>('yes');
+  const [openTools, setOpenTools] = useState<Record<number, boolean>>({});
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState<boolean>(false);
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
@@ -543,7 +559,7 @@ export const App: React.FC = () => {
       ====================================================================== */}
       <section className="py-24 sm:py-32 md:py-40 bg-[#EFEFEA] border-y border-black/[0.07]">
         <Reveal className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
-          <p className="text-xl sm:text-2xl md:text-[30px] font-light tracking-[-0.02em] text-[#121212] leading-[1.55]">
+          <p className="text-xl sm:text-2xl md:text-[30px] font-light tracking-[-0.02em] text-[#121212] !leading-[1.7]">
             19 años creando, diseñando y abriendo conceptos gastronómicos nos
             han enseñado una verdad:{' '}
             <em className="font-serif italic font-normal text-[1.12em] text-[#E5532D]">
@@ -769,7 +785,7 @@ export const App: React.FC = () => {
 
           <Reveal delay={180} className="mt-12">
             <div className="rounded-xl bg-white border border-black/10 p-8 sm:p-11 flex flex-col md:flex-row items-center justify-between gap-8">
-              <p className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-[#121212] leading-relaxed">
+              <p className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-[#121212] !leading-[1.55]">
                 “Una sola decisión correcta puede pagar el valor completo del
                 workshop{' '}
                 <em className="font-serif italic font-normal text-[1.14em] text-[#E5532D]">
@@ -795,8 +811,8 @@ export const App: React.FC = () => {
       ====================================================================== */}
       <section className="relative py-28 md:py-36 bg-[#F7F7F4] border-b border-black/[0.07]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal className="max-w-3xl mb-16">
-            <h2 className="text-3xl sm:text-5xl font-light tracking-[-0.03em] text-[#121212] leading-[1.15]">
+          <Reveal className="mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-5xl font-light tracking-[-0.03em] text-[#121212] leading-[1.15] lg:whitespace-nowrap">
               Herramientas prácticas{' '}
               <em className="font-serif italic font-normal text-[1.12em]">
                 listas para aplicar
@@ -804,12 +820,32 @@ export const App: React.FC = () => {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-            {DELIVERABLES.map((tool, idx) => (
-              <Reveal key={tool.num} delay={idx * 100} className="h-full">
-                <article className="h-full rounded-xl bg-white border border-black/10 p-8 sm:p-9 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between pb-5 mb-7 border-b border-black/[0.07]">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-start">
+            {DELIVERABLES.map((tool, idx) => {
+              const isExpanded = Boolean(openTools[idx]);
+              const toggleTool = () =>
+                setOpenTools((prev) => ({ ...prev, [idx]: !prev[idx] }));
+              return (
+                <Reveal key={tool.num} delay={idx * 100}>
+                  <article
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isExpanded}
+                    onClick={toggleTool}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleTool();
+                      }
+                    }}
+                    className={`group rounded-xl bg-white border p-7 sm:p-8 cursor-pointer select-none transition-all duration-300 focus:outline-none ${
+                      isExpanded
+                        ? 'border-[#E5532D]/45 shadow-xl shadow-black/[0.06]'
+                        : 'border-black/10 hover:border-black/25 shadow-sm'
+                    }`}
+                  >
+                    {/* Fila superior discreta con numeración y valor */}
+                    <div className="flex items-center justify-between pb-4 mb-5 border-b border-black/[0.06]">
                       <span className="font-serif italic text-2xl text-black/45">
                         {tool.num}
                       </span>
@@ -821,20 +857,62 @@ export const App: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-medium tracking-[-0.015em] text-[#121212]">
-                      {tool.title}
-                    </h3>
-                    <p className="mt-4 text-sm sm:text-[15px] text-[#5C5C59] leading-[1.7]">
-                      {tool.description}
-                    </p>
-                  </div>
+                    {/* Estado visible en reposo: solo Título + pequeña flecha interactiva */}
+                    <div className="flex items-center justify-between gap-4">
+                      <h3 className="text-lg sm:text-xl font-medium tracking-[-0.015em] text-[#121212] leading-snug group-hover:text-[#E5532D] transition-colors">
+                        {tool.title}
+                      </h3>
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isExpanded
+                            ? 'bg-[#E5532D] border-[#E5532D] text-white rotate-180'
+                            : 'bg-[#F7F7F4] border-black/10 text-[#121212] group-hover:border-[#E5532D]/50 group-hover:text-[#E5532D]'
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`h-4 w-4 ${
+                            isExpanded ? '' : 'arrow-invite'
+                          }`}
+                        />
+                      </span>
+                    </div>
 
-                  <div className="mt-8 pt-5 border-t border-black/[0.06] flex items-center justify-between text-xs text-[#5C5C59]">
-                    <span>Plantilla descargable</span>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                    {/* Contenido desplegable suave al pasar el mouse o hacer click */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isExpanded
+                          ? 'grid-rows-[1fr] opacity-100'
+                          : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="pt-5 mt-5 border-t border-black/[0.06] space-y-4">
+                          <p className="text-sm sm:text-[15px] text-[#5C5C59] leading-[1.7]">
+                            {tool.description}
+                          </p>
+
+                          <ul className="space-y-2.5 pt-1">
+                            {tool.points.map((pt) => (
+                              <li
+                                key={pt}
+                                className="flex items-start gap-2.5 text-xs sm:text-sm text-[#3A3A38] leading-relaxed"
+                              >
+                                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E5532D]" />
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-[11px] text-[#5C5C59]">
+                            <span>Plantilla descargable lista para usar</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -974,13 +1052,13 @@ export const App: React.FC = () => {
             delay={220}
             className="mx-auto max-w-2xl text-center mt-14 sm:mt-20 space-y-6"
           >
-            <p className="text-[15px] sm:text-lg text-[#3A3A38] leading-[1.75]">
+            <p className="text-[15px] sm:text-lg text-[#3A3A38] !leading-[1.8]">
               Durante 19 años hemos participado en el desarrollo de proyectos
               gastronómicos desde su conceptualización hasta su apertura. Hemos
               visto las mismas preguntas una y otra vez.
             </p>
 
-            <p className="text-xl sm:text-2xl md:text-[26px] font-light tracking-[-0.02em] text-[#121212] leading-snug">
+            <p className="text-xl sm:text-2xl md:text-[26px] font-light tracking-[-0.02em] text-[#121212] !leading-[1.55]">
               “Mesa Cero nace para responder esas preguntas{' '}
               <em className="font-serif italic font-normal text-[1.14em] text-[#E5532D]">
                 antes de que cuesten dinero.
