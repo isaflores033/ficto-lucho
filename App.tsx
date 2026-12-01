@@ -1199,7 +1199,7 @@ export const App: React.FC = () => {
                     Precio regular $77 USD
                   </span>
                   <div className="mt-0.5 flex items-baseline sm:justify-end gap-1">
-                    <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#121212]">
+                    <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#E5532D]">
                       $57
                     </span>
                     <span className="text-sm font-medium text-[#5C5C59]">
